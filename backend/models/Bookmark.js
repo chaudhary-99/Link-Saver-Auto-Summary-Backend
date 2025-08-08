@@ -35,7 +35,6 @@ const bookmarkSchema = new mongoose.Schema({
   timestamps: true
 });
 
-// Index for better tag search performance
 bookmarkSchema.index({ user: 1, tags: 1 });
 
 module.exports = mongoose.model('Bookmark', bookmarkSchema);
