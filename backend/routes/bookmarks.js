@@ -142,4 +142,26 @@ router.delete('/:id', auth, async (req, res) => {
   }
 });
 
+// Update bookmark order
+router.put('/reorder', auth, async (req, res) => {
+  try {
+    const { bookmarks } = req.body;
+
+    // Update order for each bookmark
+    const updatePromises = bookmarks.map((bookmark, index) =>
+      Bookmark.findOneAndUpdate(
+        { _id: bookmark._id, user: req.user._id },
+        { order: index },
+        { new: true }
+      )
+    );
+
+    await Promise.all(updatePromises);
+    res.json({ message: 'Order updated' });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
 module.exports = router;
